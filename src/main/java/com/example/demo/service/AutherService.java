@@ -18,8 +18,19 @@ public class AutherService {
 		return autherRepository.findAll();
 	}
 	
+	public Auther getById (long id) { 
+		return autherRepository.findById(id).orElseThrow();  
+	}
+	
 	public void addAuther (Auther auther) {
 		autherRepository.save(auther) ;
 	}
-
+	
+	public void updateAuther (Auther auther) { 
+		     autherRepository.save(auther); 
+	}
+	public void delateAuther  (long id) { 
+		autherRepository.deleteById(id);
+	}
+	
 }
