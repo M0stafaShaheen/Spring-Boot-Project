@@ -24,11 +24,16 @@ import jakarta.validation.Valid;
 public class BookController {
 	
 	@Autowired
-	private BookService bookService ; 
+	private BookService bookService; 
 
 	@GetMapping ("/getAllBooks") 
 	public List<Book> getAllBooks ()  { 
 		return bookService.getAllBooks() ;  
+	}
+	
+	@GetMapping("/filterByPrice")
+	public List<Book> filterByPrice(@RequestParam double limit) {
+		return bookService.filterByPrice(limit) ;  
 	}
 	
 	@GetMapping ("/getById") 
@@ -36,15 +41,15 @@ public class BookController {
 		return bookService.getById(id) ; 
 	}
 	
-	@PostMapping("/addBook")
-	public String addBook(@Valid @RequestBody Book book) {
-		bookService.addBook(book);  
+	@PostMapping("/{auther_id}/addBook")
+	public String addBook(@PathVariable Long auther_id,@Valid @RequestBody Book book ) {
+		bookService.addBook(auther_id , book);  
 		return "Book saved successfully";
 	}
 	
-	@PutMapping("/updateBook")
-	public String updateBook(@Valid @RequestBody Book book) {
-		bookService.updateBook(book) ; 
+	@PutMapping("/{auther_id}/updateBook")
+	public String updateBook(@PathVariable long auther_id , @Valid @RequestBody Book book) {
+		bookService.updateBook(auther_id ,  book) ; 
 		return "Book Updated successfully" ;  
 
 	}

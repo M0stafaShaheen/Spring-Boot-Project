@@ -1,5 +1,7 @@
 package com.example.demo.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -24,10 +26,9 @@ public class Book {
 	private double price ;
 	
 	@ManyToOne()
-	@JoinColumn (name = "auther_id")
+	@JoinColumn (name = "Auther_id")
+	@JsonBackReference
 	private Auther auther ;  
-	
-	
 	
 	public long getId() {
 		return id;
@@ -47,16 +48,29 @@ public class Book {
 	public void setPrice(double price) {
 		this.price = price;
 	}
+
+	@JsonBackReference
+	public Auther getAuther() {
+		return auther;
+	}
+
+
+	public void setAuther(Auther auther) {
+		this.auther = auther;
+	}
+	
+
 	
 	public Book() { 
 		
 	}
 	
-	public Book(long id, String name, double price) {
+	public Book(long id, String name, double price ,Auther auther) {
 		super();
 		this.id = id;
 		this.name = name;
 		this.price = price;
+		this.auther = auther ; 
 	} 
 	
 	

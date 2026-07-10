@@ -2,6 +2,8 @@ package com.example.demo.model;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -22,6 +24,7 @@ public class Auther {
 	@NotBlank (message = "Auther email is mandatory")
 	private String email ;
 	@OneToMany(mappedBy = "auther" , cascade = CascadeType.ALL)
+	@JsonManagedReference
 	private List<Book> Books ; 
 	
 	
@@ -45,15 +48,27 @@ public class Auther {
 		this.email = email;
 	}
 	
+
+	@JsonManagedReference
+	public List<Book> getBooks() {
+		return Books;
+	}
+
+	public void setBooks(List<Book> books) {
+		this.Books = books;
+	}
+	
+	
 	public Auther () {  
 		
 	}
 	
-	public Auther(long id, String name, String email) {
+	public Auther(long id, String name, String email , List<Book>Books) {
 		super();
 		this.id = id;
 		this.name = name;
 		this.email = email;
+		this.Books = Books ; 
 	} 
 	
 	
